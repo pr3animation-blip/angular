@@ -1,0 +1,134 @@
+$date-border-color: #e5e7eb;
+$date-border-color-hover: #d1d5db;
+$date-bg: #ffffff;
+$date-bg-hover: #f3f4f6;
+$date-bg-selected: #e5f0ff;
+$date-text: #111827;
+$date-text-muted: #6b7280;
+$date-radius: 0.5rem;
+$date-shadow-popover: 0 10px 15px -3px rgba(0, 0, 0, 0.1),
+  0 4px 6px -2px rgba(0, 0, 0, 0.05);
+
+.date-range-filter {
+  position: relative;
+  display: inline-block;
+  font-family: inherit;
+  font-size: 14px;
+  color: $date-text;
+}
+
+/* Trigger button */
+.drf-trigger {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  padding: 0.4rem 0.75rem;
+  border-radius: $date-radius;
+  border: 1px solid $date-border-color;
+  background-color: $date-bg;
+  cursor: pointer;
+  outline: none;
+  transition: border-color 0.15s ease, box-shadow 0.15s ease,
+    background-color 0.15s ease;
+
+  &:hover {
+    border-color: $date-border-color-hover;
+    background-color: #f9fafb;
+  }
+
+  &:focus-visible {
+    border-color: #2563eb;
+    box-shadow: 0 0 0 1px #2563eb;
+  }
+}
+
+.drf-trigger-left {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.drf-label {
+  font-weight: 500;
+  white-space: nowrap;
+  color: $date-text;
+}
+
+.drf-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.drf-icon-svg {
+  width: 16px;
+  height: 16px;
+  stroke: $date-text-muted;
+  stroke-width: 2;
+  fill: none;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.drf-icon-calendar .drf-icon-svg {
+  stroke: $date-text-muted;
+}
+
+.drf-icon-chevron {
+  transition: transform 0.2s ease;
+}
+
+.drf-icon-chevron-open {
+  transform: rotate(180deg);
+}
+
+/* Popover */
+.drf-popover {
+  position: absolute;
+  left: 0;
+  top: calc(100% + 4px);
+  width: 200px;
+  background-color: $date-bg;
+  border-radius: $date-radius;
+  box-shadow: $date-shadow-popover;
+  padding: 0.25rem;
+  z-index: 10;
+}
+
+.drf-options {
+  display: flex;
+  flex-direction: column;
+}
+
+/* Option buttons */
+.drf-option {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0.35rem 0.75rem;
+  margin: 0;
+  border: none;
+  border-radius: 0.375rem;
+  background: transparent;
+  cursor: pointer;
+  font-size: 0.875rem;
+  text-align: left;
+  color: $date-text;
+  transition: background-color 0.1s ease, color 0.1s ease;
+
+  &:hover,
+  &:focus-visible {
+    background-color: $date-bg-hover;
+    outline: none;
+  }
+
+  &.drf-option--selected {
+    background-color: $date-bg-selected;
+  }
+}
+
+.drf-check-icon .drf-icon-svg {
+  stroke: #2563eb;
+}
+
