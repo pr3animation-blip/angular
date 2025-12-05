@@ -1,0 +1,52 @@
+<div class="filter-dropdown" [ngClass]="extraClass">
+  <label class="fd-label">
+    {{ label }}
+  </label>
+  <div class="fd-wrapper">
+    <button
+      type="button"
+      role="combobox"
+      class="fd-trigger"
+      [attr.aria-expanded]="isOpen"
+      (click)="toggleOpen()"
+    >
+      <span class="fd-trigger-text">
+        {{ selectedOption?.label || placeholder }}
+      </span>
+      <span
+        class="fd-icon-chevron"
+        [class.fd-icon-chevron--open]="isOpen"
+        aria-hidden="true"
+      >
+        <!-- ChevronDown -->
+        <svg viewBox="0 0 24 24" class="fd-icon-svg">
+          <polyline points="6 9 12 15 18 9"></polyline>
+        </svg>
+      </span>
+    </button>
+    <div class="fd-popover" *ngIf="isOpen">
+      <div class="fd-options">
+        <button
+          type="button"
+          *ngFor="let option of options"
+          class="fd-option"
+          [class.fd-option--selected]="option.value === selectedValue"
+          (click)="select(option)"
+        >
+          <span>{{ option.label }}</span>
+          <span
+            class="fd-check-icon"
+            *ngIf="option.value === selectedValue"
+            aria-hidden="true"
+          >
+            <!-- Check -->
+            <svg viewBox="0 0 24 24" class="fd-icon-svg">
+              <polyline points="20 6 9 17 4 12"></polyline>
+            </svg>
+          </span>
+        </button>
+      </div>
+    </div>
+  </div>
+</div>
+

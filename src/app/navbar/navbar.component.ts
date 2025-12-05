@@ -14,5 +14,6 @@ export class NavbarComponent {
   navItems: NavItem[] = [
     { href: '/date-filter', label: 'Date Filter' },
     { href: '/folder-structure', label: 'Folder Structure' },
+    { href: '/dashboard-filters', label: 'Dashboard Filters' },
   ];
 }

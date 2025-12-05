@@ -13,6 +13,8 @@ import { NavbarComponent } from './navbar/navbar.component';
 import { FolderStructureComponent } from './folder-structure/folder-structure.component';
 import { DateFilterComponent } from './date-filter/date-filter.component';
 import { FileBrowserComponent } from './file-browser/file-browser.component';
+import { DashboardFiltersPageComponent } from './dashboard-filters-page/dashboard-filters-page.component';
+import { FiltersModule } from './filters/filters.module';
 
 @NgModule({
   declarations: [
@@ -21,7 +23,8 @@ import { FileBrowserComponent } from './file-browser/file-browser.component';
     NavbarComponent,
     FolderStructureComponent,
     DateFilterComponent,
-    FileBrowserComponent
+    FileBrowserComponent,
+    DashboardFiltersPageComponent
   ],
   imports: [
     BrowserModule,
@@ -29,7 +32,8 @@ import { FileBrowserComponent } from './file-browser/file-browser.component';
     BrowserAnimationsModule,
     AppRoutingModule,
     ButtonModule,
-    CardModule
+    CardModule,
+    FiltersModule
   ],
   providers: [],
   bootstrap: [AppComponent]

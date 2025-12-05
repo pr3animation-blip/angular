@@ -1,0 +1,63 @@
+$df-border: #e5e7eb;
+$df-bg: #ffffff;
+$df-muted: #6b7280;
+$df-accent: #111827;
+
+.dashboard-filters {
+  width: 100%;
+}
+
+.df-card {
+  border-radius: 0.75rem;
+  border: 1px solid $df-border;
+  background-color: $df-bg;
+  box-shadow: 0 1px 2px rgba(15, 23, 42, 0.04);
+}
+
+.df-card-content {
+  padding: 1.5rem 1.5rem 1.25rem;
+}
+
+.df-header {
+  margin-bottom: 1.5rem;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  color: $df-muted;
+}
+
+.df-header-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.df-icon-svg {
+  width: 16px;
+  height: 16px;
+  stroke: $df-muted;
+  stroke-width: 2;
+  fill: none;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.df-header-text {
+  font-size: 0.875rem;
+  font-weight: 500;
+}
+
+.df-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1rem;
+
+  @media (min-width: 640px) {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  @media (min-width: 1024px) {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+
