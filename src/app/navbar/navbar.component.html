@@ -1,6 +1,11 @@
 <nav class="navbar">
-  <div class="nav-links">
-    <a routerLink="/date-filter" routerLinkActive="active" class="nav-link">Date Filter</a>
-    <a routerLink="/folder-structure" routerLinkActive="active" class="nav-link">Folder Structure</a>
+  <div class="navbar-inner">
+    <ul class="navbar-list">
+      <li class="navbar-item" *ngFor="let item of navItems">
+        <a class="navbar-link" [routerLink]="item.href" routerLinkActive="active">
+          {{ item.label }}
+        </a>
+      </li>
+    </ul>
   </div>
 </nav>
