@@ -15,6 +15,13 @@ interface FileItem {
   thumbnail?: string;
 }
 
+interface ChangeLogEntry {
+  date: string;
+  time: string;
+  action: string;
+  user?: string;
+}
+
 @Component({
   selector: 'app-file-browser',
   templateUrl: './file-browser.component.html',
@@ -64,6 +71,8 @@ export class FileBrowserComponent {
   sortBy: SortOption = 'type';
   viewMode: ViewMode = 'grid';
   isSortDropdownOpen = false;
+  selectedFileForSheet: FileItem | null = null;
+  isSheetOpen = false;
 
   constructor(private host: ElementRef<HTMLElement>) {}
 
@@ -129,6 +138,43 @@ export class FileBrowserComponent {
     }
   }
 
+  onMenuClick(event: MouseEvent, file: FileItem): void {
+    event.stopPropagation(); // Prevent card click
+    this.selectedFileForSheet = file;
+    this.isSheetOpen = true;
+  }
+
+  closeSheet(): void {
+    this.isSheetOpen = false;
+    this.selectedFileForSheet = null;
+  }
+
+  getChangeLog(fileId: string): ChangeLogEntry[] {
+    // Mock change log data
+    const mockChangeLogs: Record<string, ChangeLogEntry[]> = {
+      '1': [
+        { date: '12/04/2025', time: '10:30 AM', action: 'Folder created', user: 'John Doe' },
+        { date: '12/03/2025', time: '2:15 PM', action: 'Folder renamed', user: 'Jane Smith' },
+      ],
+      '2': [
+        { date: '12/03/2025', time: '2:15 PM', action: 'Folder created', user: 'John Doe' },
+      ],
+      '15': [
+        { date: '28.09.2021', time: '13:44', action: 'File uploaded', user: 'Admin' },
+        { date: '27.09.2021', time: '10:20', action: 'File modified', user: 'Designer' },
+        { date: '25.09.2021', time: '15:30', action: 'File created', user: 'Designer' },
+      ],
+      '16': [
+        { date: '09/28/2021', time: '10:44 AM', action: 'File uploaded', user: 'Admin' },
+        { date: '09/27/2021', time: '3:20 PM', action: 'File modified', user: 'Designer' },
+      ],
+    };
+
+    return mockChangeLogs[fileId] || [
+      { date: 'N/A', time: 'N/A', action: 'No change history available' },
+    ];
+  }
+
   // ------- Sort / View controls -------
   setSort(sort: SortOption): void {
     this.sortBy = sort;
@@ -148,6 +194,14 @@ export class FileBrowserComponent {
   onDocumentClick(event: MouseEvent): void {
     if (!this.host.nativeElement.contains(event.target as Node)) {
       this.isSortDropdownOpen = false;
+    }
+  }
+
+  // Close sheet on ESC key
+  @HostListener('document:keydown.escape', ['$event'])
+  onEscapeKey(): void {
+    if (this.isSheetOpen) {
+      this.closeSheet();
     }
   }
 

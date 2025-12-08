@@ -31,11 +31,9 @@ export class DateRangeFilterComponent implements OnInit, OnChanges {
   selectedValue = '30d';
 
   readonly dateRangeOptions: DateRangeOption[] = [
-    { label: 'Last 7 days', value: '7d' },
-    { label: 'Last 14 days', value: '14d' },
     { label: 'Last 30 days', value: '30d' },
+    { label: 'Last 60 days', value: '60d' },
     { label: 'Last 90 days', value: '90d' },
-    { label: 'Last 12 months', value: '12m' },
     { label: 'All time', value: 'all' },
   ];
 

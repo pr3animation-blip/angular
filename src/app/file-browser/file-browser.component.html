@@ -174,6 +174,19 @@
           (click)="onFileClick(file)"
           (dblclick)="onFileDoubleClick(file)"
         >
+          <!-- Three-dot menu button -->
+          <button
+            type="button"
+            class="fb-card-menu-btn"
+            (click)="onMenuClick($event, file)"
+            aria-label="More options"
+          >
+            <svg viewBox="0 0 24 24" class="menu-icon-svg" fill="currentColor">
+              <circle cx="12" cy="5" r="1.5"></circle>
+              <circle cx="12" cy="12" r="1.5"></circle>
+              <circle cx="12" cy="19" r="1.5"></circle>
+            </svg>
+          </button>
           <div class="fb-file-preview">
             <!-- Folder icon -->
             <ng-container [ngSwitch]="file.type">
@@ -209,9 +222,6 @@
                     />
                   </div>
 
-                  <!-- Subtle page curl effect -->
-                  <div class="fb-pdf-curl"></div>
-
                   <!-- PDF badge -->
                   <div class="fb-pdf-badge">
                     PDF
@@ -232,9 +242,6 @@
           <div class="fb-file-info">
             <p class="fb-file-name">
               {{ file.name }}
-            </p>
-            <p class="fb-file-date">
-              {{ file.dateModified }}
             </p>
           </div>
         </button>
@@ -261,9 +268,6 @@
             <span class="fb-list-name">
               {{ file.name }}
             </span>
-            <span class="fb-list-date">
-              {{ file.dateModified }}
-            </span>
           </button>
         </div>
       </ng-template>
@@ -275,6 +279,67 @@
         <p>This folder is empty</p>
       </div>
     </ng-template>
+  </div>
+
+  <!-- File Details Sheet -->
+  <div
+    class="fb-sheet-backdrop"
+    [class.fb-sheet-backdrop--visible]="isSheetOpen"
+    (click)="closeSheet()"
+  ></div>
+  <div class="fb-sheet" [class.fb-sheet--open]="isSheetOpen">
+    <div class="fb-sheet-content" (click)="$event.stopPropagation()">
+      <!-- Header -->
+      <div class="fb-sheet-header">
+        <h2 class="fb-sheet-title">{{ selectedFileForSheet?.name }}</h2>
+        <button
+          type="button"
+          class="fb-sheet-close"
+          (click)="closeSheet()"
+          aria-label="Close"
+        >
+          <svg viewBox="0 0 24 24" class="icon-svg">
+            <line x1="18" y1="6" x2="6" y2="18"></line>
+            <line x1="6" y1="6" x2="18" y2="18"></line>
+          </svg>
+        </button>
+      </div>
+
+      <!-- Drop Zone Section -->
+      <div class="fb-sheet-section">
+        <div class="fb-drop-zone">
+          <div class="fb-drop-zone-icon">
+            <svg viewBox="0 0 24 24" class="icon-svg" fill="none" stroke="currentColor">
+              <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+              <polyline points="17 8 12 3 7 8"></polyline>
+              <line x1="12" y1="3" x2="12" y2="15"></line>
+            </svg>
+          </div>
+          <p class="fb-drop-zone-text">Drop file here</p>
+          <p class="fb-drop-zone-hint">or click to browse</p>
+        </div>
+      </div>
+
+      <!-- Change Log Section -->
+      <div class="fb-sheet-section fb-sheet-section--changelog">
+        <h3 class="fb-sheet-section-title">Change Log</h3>
+        <div class="fb-changelog">
+          <div
+            *ngFor="let entry of getChangeLog(selectedFileForSheet?.id || '')"
+            class="fb-changelog-entry"
+          >
+            <div class="fb-changelog-date">
+              <span class="fb-changelog-date-text">{{ entry.date }}</span>
+              <span class="fb-changelog-time-text">{{ entry.time }}</span>
+            </div>
+            <div class="fb-changelog-action">
+              <span class="fb-changelog-action-text">{{ entry.action }}</span>
+              <span class="fb-changelog-user" *ngIf="entry.user">{{ entry.user }}</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
   </div>
 </div>
 
